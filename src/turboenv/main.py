@@ -11,7 +11,7 @@ from urllib.parse import urlparse
 
 from turboenv import exceptions
 from turboenv.presets import TurboEnvWithPresets
-from turboenv.typings import TypeAny, TypeCast
+from turboenv.typings import AnyType, TypeAny, TypeCast
 
 logger = logging.getLogger(__name__)
 
@@ -432,7 +432,7 @@ class TurboEnv:
 
         os.environ.setdefault("TURBO_ENV_LOADED_FILES", "True")
 
-    def get(self, name: str) -> TypeAny:
+    def get(self, name: str) -> str:
         """A strict version of the `get` method that raises a KeyError
         if the specified environment variable does not exist."""
         try:
@@ -542,7 +542,7 @@ class TurboEnv:
         name: str,
         default: Sequence[str] | None = None,
         cast_values: dict[str, TypeCast] | None = None,
-    ) -> dict[str, TypeAny]:
+    ) -> dict[str, AnyType]:
         """Returns the value of the specified environment variable parsed as JSON.
 
         Example usage::
@@ -638,7 +638,7 @@ class TurboEnv:
         """
         domains = self.array(name, cast_values=str)
         if domains is None:
-            return []
+            return default or []
 
         for domain in domains:
             parsed = urlparse(domain)
