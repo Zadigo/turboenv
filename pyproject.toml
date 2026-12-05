@@ -12,7 +12,7 @@ maintainers = [
   {name = "John Pendenque", email = "pendenquejohn@gmail.com"}
 ]
 classifiers = [
-  "Development Status :: 1 - Planning",
+  "Development Status :: 4 - Beta",
   "Operating System :: POSIX",
   "Operating System :: Unix",
   "Operating System :: Microsoft :: Windows",
